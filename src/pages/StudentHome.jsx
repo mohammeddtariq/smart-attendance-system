@@ -3,7 +3,7 @@ import QrScanner from '../components/QrScanner'
 import { api } from '../api/client'
 import { parseScanPayload } from '../lib/geo'
 import { formatDate, formatTime } from '../lib/session'
-import { checkInMessage, useCheckIn } from '../hooks/useCheckIn'
+import { checkInMessage, NOTICE_MS, useCheckIn } from '../hooks/useCheckIn'
 
 export default function StudentHome() {
   const [code, setCode] = useState('')
@@ -13,6 +13,20 @@ export default function StudentHome() {
   const [historyError, setHistoryError] = useState('')
   const checkIn = useCheckIn()
   const codeRef = useRef(null)
+  const noticeTimer = useRef(0)
+
+  const showNotice = useCallback((text) => {
+    clearTimeout(noticeTimer.current)
+    setNotice(text)
+    noticeTimer.current = setTimeout(() => setNotice(''), NOTICE_MS)
+  }, [])
+
+  const clearNotice = useCallback(() => {
+    clearTimeout(noticeTimer.current)
+    setNotice('')
+  }, [])
+
+  useEffect(() => () => clearTimeout(noticeTimer.current), [])
 
   const loadHistory = useCallback(() => {
     api
@@ -30,8 +44,9 @@ export default function StudentHome() {
 
   async function submitCode(value) {
     const cleaned = value.trim().toUpperCase()
+    clearNotice()
     if (cleaned.length !== 6) {
-      setNotice('The code is six characters long. Check the screen and try again.')
+      showNotice('The code is six characters long. Check the screen and try again.')
       return
     }
     const result = await checkIn.run(cleaned)
@@ -47,7 +62,7 @@ export default function StudentHome() {
     setScanning(false)
     const parsed = parseScanPayload(text)
     if (!parsed) {
-      setNotice('That QR code is not an attendance code.')
+      showNotice('That QR code is not an attendance code.')
       return
     }
     setCode(parsed)
@@ -101,7 +116,7 @@ export default function StudentHome() {
               Your location is read once when you check in and only the distance to the room is stored.
             </p>
 
-            {notice && <p className="banner banner--error">{notice}</p>}
+            {notice && <p className="banner banner--error banner--timed">{notice}</p>}
 
             {checkIn.step === 'locating' && <p className="banner banner--info">Reading your position…</p>}
             {checkIn.step === 'submitting' && <p className="banner banner--info">Sending your check-in…</p>}
@@ -117,7 +132,7 @@ export default function StudentHome() {
             )}
 
             {checkIn.step === 'error' && (
-              <div className="banner banner--error">
+              <div className="banner banner--error banner--timed">
                 <strong>Check-in failed.</strong>
                 <span>{checkInMessage(checkIn.error)}</span>
                 <button

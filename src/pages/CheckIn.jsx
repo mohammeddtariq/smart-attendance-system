@@ -78,7 +78,7 @@ export default function CheckIn() {
         </ol>
 
         {step === 'error' && (
-          <div className="banner banner--error">
+          <div className="banner banner--error banner--timed">
             <strong>Could not check in.</strong>
             <span>{checkInMessage(checkIn.error)}</span>
             <button type="button" className="btn btn--secondary btn--sm" onClick={retry}>

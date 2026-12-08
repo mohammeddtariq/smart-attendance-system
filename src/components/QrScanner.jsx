@@ -33,6 +33,10 @@ export default function QrScanner({ onResult, onClose }) {
     }
 
     async function start() {
+      if (!window.isSecureContext) {
+        setError('The camera only opens on an https page. Use the https address of the site, or type the code from the screen.')
+        return
+      }
       if (!navigator.mediaDevices?.getUserMedia) {
         setError('This browser cannot open the camera. Type the code instead.')
         return

@@ -1,8 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { currentPosition } from '../lib/geo'
 
 const initialState = { step: 'idle', error: null, result: null }
+
+export const NOTICE_MS = 8000
 
 export function checkInMessage(error) {
   const details = error?.details || {}
@@ -28,22 +30,35 @@ export function checkInMessage(error) {
 
 export function useCheckIn() {
   const [state, setState] = useState(initialState)
+  const dismissTimer = useRef(0)
 
-  const reset = useCallback(() => setState(initialState), [])
+  const stopTimer = useCallback(() => clearTimeout(dismissTimer.current), [])
 
-  const run = useCallback(async (code) => {
-    setState({ step: 'locating', error: null, result: null })
-    try {
-      const position = await currentPosition()
-      setState({ step: 'submitting', error: null, result: null })
-      const result = await api.checkIn({ code, ...position })
-      setState({ step: 'done', error: null, result })
-      return result
-    } catch (error) {
-      setState({ step: 'error', error, result: null })
-      return null
-    }
-  }, [])
+  const reset = useCallback(() => {
+    stopTimer()
+    setState(initialState)
+  }, [stopTimer])
+
+  useEffect(() => stopTimer, [stopTimer])
+
+  const run = useCallback(
+    async (code) => {
+      stopTimer()
+      setState({ step: 'locating', error: null, result: null })
+      try {
+        const position = await currentPosition()
+        setState({ step: 'submitting', error: null, result: null })
+        const result = await api.checkIn({ code, ...position })
+        setState({ step: 'done', error: null, result })
+        return result
+      } catch (error) {
+        setState({ step: 'error', error, result: null })
+        dismissTimer.current = setTimeout(() => setState(initialState), NOTICE_MS)
+        return null
+      }
+    },
+    [stopTimer],
+  )
 
   return { ...state, run, reset }
 }

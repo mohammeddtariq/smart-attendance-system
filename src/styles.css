@@ -594,6 +594,21 @@ code {
   margin-top: 12px;
 }
 
+/* fades out just before the page clears it; keep in step with NOTICE_MS */
+.banner--timed {
+  animation: banner-lifetime 8s ease forwards;
+}
+
+@keyframes banner-lifetime {
+  0%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .empty {
   color: var(--muted);
   font-size: 14px;

@@ -1,5 +1,13 @@
 export function currentPosition({ timeout = 15000 } = {}) {
   return new Promise((resolve, reject) => {
+    if (!window.isSecureContext) {
+      reject(
+        new Error(
+          'This page is open over plain http, so the browser blocks location without asking. Open the https address of the site and try again.',
+        ),
+      )
+      return
+    }
     if (!navigator.geolocation) {
       reject(new Error('This browser cannot read your location.'))
       return
