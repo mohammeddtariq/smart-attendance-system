@@ -123,7 +123,7 @@ export default function SessionDetail() {
             {session.courseCode} <span className="muted">· {session.courseTitle}</span>
           </h1>
           <p className="muted">
-            {session.room} · started {formatDateTime(session.startedAt)} · {session.radiusMeters} m radius
+            {session.room} · started {formatDateTime(session.startedAt)} · {session.radiusMeters} m check-in radius
           </p>
         </div>
         <div className="page-head__actions">
