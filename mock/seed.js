@@ -1,0 +1,117 @@
+const MINUTE = 60_000
+const HOUR = 60 * MINUTE
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+export function randomCode() {
+  let out = ''
+  for (let i = 0; i < 6; i += 1) {
+    out += CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)]
+  }
+  return out
+}
+
+export function createSeed() {
+  const now = Date.now()
+
+  const users = [
+    {
+      id: 'usr_lec_1',
+      name: 'Dr. Amira Soliman',
+      email: 'amira.soliman@ecu.edu.eg',
+      password: 'lecturer2026',
+      role: 'lecturer',
+      department: 'Computer Science',
+    },
+    {
+      id: 'usr_std_1',
+      name: 'Mohammed Tariq',
+      email: 'mohammed.tariq@student.ecu.edu.eg',
+      password: 'student2026',
+      role: 'student',
+      universityId: '192200244',
+    },
+    {
+      id: 'usr_std_2',
+      name: 'Mazen Abdallah',
+      email: 'mazen.abdallah@student.ecu.edu.eg',
+      password: 'student2026',
+      role: 'student',
+      universityId: '192200149',
+    },
+    {
+      id: 'usr_std_3',
+      name: 'Adham Sameh',
+      email: 'adham.sameh@student.ecu.edu.eg',
+      password: 'student2026',
+      role: 'student',
+      universityId: '192200161',
+    },
+    {
+      id: 'usr_std_4',
+      name: 'Youssef Tarek',
+      email: 'youssef.tarek@student.ecu.edu.eg',
+      password: 'student2026',
+      role: 'student',
+      universityId: '20210077',
+    },
+  ]
+
+  const startedAt = now - 2 * 24 * HOUR - 3 * HOUR
+
+  const sessions = [
+    {
+      id: 'ses_cloud_07',
+      lecturerId: 'usr_lec_1',
+      lecturerName: 'Dr. Amira Soliman',
+      courseCode: 'SET 472',
+      courseTitle: 'Cloud Computing',
+      room: 'C Building · Room 204',
+      latitude: 30.0289,
+      longitude: 31.4937,
+      radiusMeters: 150,
+      code: 'K7M4QP',
+      startedAt: new Date(startedAt).toISOString(),
+      endsAt: new Date(startedAt + 50 * MINUTE).toISOString(),
+      status: 'closed',
+    },
+  ]
+
+  const attendance = [
+    {
+      id: 'att_1',
+      sessionId: 'ses_cloud_07',
+      studentId: 'usr_std_1',
+      studentName: 'Mohammed Tariq',
+      universityId: '192200244',
+      checkedInAt: new Date(startedAt + 4 * MINUTE).toISOString(),
+      distanceMeters: 18,
+      accuracyMeters: 9,
+      status: 'present',
+    },
+    {
+      id: 'att_2',
+      sessionId: 'ses_cloud_07',
+      studentId: 'usr_std_3',
+      studentName: 'Adham Sameh',
+      universityId: '192200161',
+      checkedInAt: new Date(startedAt + 6 * MINUTE).toISOString(),
+      distanceMeters: 41,
+      accuracyMeters: 14,
+      status: 'present',
+    },
+    {
+      id: 'att_3',
+      sessionId: 'ses_cloud_07',
+      studentId: 'usr_std_2',
+      studentName: 'Mazen Abdallah',
+      universityId: '192200149',
+      checkedInAt: new Date(startedAt + 11 * MINUTE).toISOString(),
+      distanceMeters: 96,
+      accuracyMeters: 22,
+      status: 'present',
+    },
+  ]
+
+  return { users, sessions, attendance, tokens: {} }
+}
