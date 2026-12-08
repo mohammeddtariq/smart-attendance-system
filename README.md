@@ -10,7 +10,7 @@ Course project for **SET 472 Cloud Computing** - Egyptian Chinese University.
 ## Team
 
 | Name | ID |
-| --- | --- | --- |
+| --- | --- |
 | Mohammed Tariq | 192200244 |
 | Mazen Abdallah | 192200149 |
 | Adham Sameh | 192200161 |
