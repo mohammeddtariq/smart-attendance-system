@@ -5,15 +5,15 @@ A lecturer opens a session and a QR code is issued for the room; students scan i
 server compares their position with the room and records the attendance. The attendance sheet is live and
 exports to CSV.
 
-Course project for **SET 472 Cloud Computing** (Egyptian Chinese University).
+Course project for **SET 472 Cloud Computing** - Egyptian Chinese University.
 
 ## Team
 
-| Name | ID | Part |
+| Name | ID |
 | --- | --- | --- |
-| Mohammed Tariq | 192200244 | Front end, repository, report |
-| Mazen Abdallah | 192200149 | AWS core: Cognito, DynamoDB, Lambda, API Gateway |
-| Adham Sameh | 192200161 | AWS delivery: S3 + CloudFront, CI/CD, SES, monitoring |
+| Mohammed Tariq | 192200244 |
+| Mazen Abdallah | 192200149 |
+| Adham Sameh | 192200161 |
 
 ## What is in this repository
 
