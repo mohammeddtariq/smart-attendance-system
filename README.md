@@ -46,14 +46,30 @@ Test accounts (mock only):
 
 The mock keeps data in memory: restarting the dev server resets it to the seeded lecture.
 
-Other team accounts seeded for the attendance list: `mazen.abdallah@` and `adham.sameh@`
-(same `student2026` password, `@student.ecu.edu.eg`).
+The rest of the class is seeded so the attendance sheet looks like a real lecture: `mazen.abdallah@`,
+`adham.sameh@`, `karim.nour@`, `sara.elhady@`, `omar.zaki@`, `habiba.amin@`, `yousef.rami@` and
+`nada.sherif@` (all `@student.ecu.edu.eg`, password `student2026`).
 
 ### Browsers and location
 
 The browser only reveals location over HTTPS or on `localhost`. During the demo the site is on CloudFront,
 which is HTTPS. If you open the built files from `file://` or over plain HTTP on a LAN address, check-in
 will fail with a location error.
+
+### On phones
+
+The dev server listens on `127.0.0.1` only, and a plain `http://192.168.x.x:5173` address is not a secure
+origin, so the phone browser refuses to share its location there — that is the "Location permission was
+denied" message, not a bug. Put the dev server behind a tunnel instead and open the HTTPS address on the
+phone:
+
+```bash
+cloudflared tunnel --url http://localhost:5173     # or: npx localtunnel --port 5173
+```
+
+The QR code is built from the address the lecturer's browser is on, so the phone camera opens the same
+tunnel URL and the check-in runs against the same server. The phone needs internet for the tunnel, and the
+PC keeps the dev server running.
 
 For trying the full flow on one machine: create a session as the lecturer with **Use my position**, then
 open the QR link in a second browser window (or sign in as the student and type the code). Both actions

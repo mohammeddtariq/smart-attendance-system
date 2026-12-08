@@ -105,8 +105,13 @@ export default function Login() {
               <p>
                 Lecturer: <code>lecturer@ecu.edu.eg</code> / <code>lecturer2026</code>
               </p>
+              <p>Students, all with the password <code>student2026</code>:</p>
               <p>
-                Student: <code>mohammed.tariq@student.ecu.edu.eg</code> / <code>student2026</code>
+                <code>mohammed.tariq@student.ecu.edu.eg</code>
+                <br />
+                <code>mazen.abdallah@student.ecu.edu.eg</code>
+                <br />
+                <code>adham.sameh@student.ecu.edu.eg</code>
               </p>
               <p>These accounts only exist in the local mock API.</p>
             </details>

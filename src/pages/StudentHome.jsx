@@ -87,6 +87,8 @@ export default function StudentHome() {
               </button>
             </form>
 
+            <p className="hint hint--code">Six characters, for example K7M4QP. Spaces are ignored.</p>
+
             <div className="divider">
               <span>or</span>
             </div>

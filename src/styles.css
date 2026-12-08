@@ -679,6 +679,10 @@ code {
   flex: 1;
 }
 
+.hint--code {
+  margin-top: 10px;
+}
+
 .divider {
   display: flex;
   align-items: center;
