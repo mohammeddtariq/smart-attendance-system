@@ -103,7 +103,7 @@ export default function Login() {
             <details className="auth__demo">
               <summary>Local test accounts</summary>
               <p>
-                Lecturer: <code>lecturer@ecu.edu.eg</code> / <code>lecturer2026</code>
+                Lecturer (Dr. Nadine Kamel): <code>lecturer@ecu.edu.eg</code> / <code>lecturer2026</code>
               </p>
               <p>Students, all with the password <code>student2026</code>:</p>
               <p>

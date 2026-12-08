@@ -106,7 +106,7 @@ export function createSeed() {
       lecturerName: 'Dr. Nadine Kamel',
       courseCode: 'SET 472',
       courseTitle: 'Cloud Computing',
-      room: 'C Building · Room 204',
+      room: 'A Building · Room 204',
       latitude: 30.0289,
       longitude: 31.4937,
       radiusMeters: 150,

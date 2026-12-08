@@ -154,7 +154,7 @@ export default function LecturerSessions() {
               </label>
               <label className="field field--wide">
                 <span className="field__label">Room</span>
-                <input className="input" value={form.room} onChange={update('room')} placeholder="C Building · Room 204" required />
+                <input className="input" value={form.room} onChange={update('room')} placeholder="A Building · Room 204" required />
               </label>
               <label className="field">
                 <span className="field__label">Duration (minutes)</span>

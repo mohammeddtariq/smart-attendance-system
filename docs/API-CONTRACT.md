@@ -67,7 +67,7 @@ Sessions owned by the calling lecturer, newest first.
     "lecturerName": "Dr. Nadine Kamel",
     "courseCode": "SET 472",
     "courseTitle": "Cloud Computing",
-    "room": "C Building · Room 204",
+    "room": "A Building · Room 204",
     "latitude": 30.0289,
     "longitude": 31.4937,
     "radiusMeters": 150,
@@ -88,7 +88,7 @@ Sessions owned by the calling lecturer, newest first.
 {
   "courseCode": "SET 472",
   "courseTitle": "Cloud Computing",
-  "room": "C Building · Room 204",
+  "room": "A Building · Room 204",
   "latitude": 30.0289,
   "longitude": 31.4937,
   "radiusMeters": 150,
@@ -177,7 +177,7 @@ Attendance records of the calling student, newest first, each with the session i
       "id": "ses_cloud_07",
       "courseCode": "SET 472",
       "courseTitle": "Cloud Computing",
-      "room": "C Building · Room 204",
+      "room": "A Building · Room 204",
       "startedAt": "2026-12-06T08:05:00.000Z"
     }
   }
