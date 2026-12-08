@@ -41,12 +41,12 @@ Test accounts (mock only):
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Lecturer | `amira.soliman@ecu.edu.eg` | `lecturer2026` |
+| Lecturer (placeholder, not a person) | `lecturer@ecu.edu.eg` | `lecturer2026` |
 | Student | `mohammed.tariq@student.ecu.edu.eg` | `student2026` |
 
 The mock keeps data in memory: restarting the dev server resets it to the seeded lecture.
 
-Other students seeded for the attendance list: `mazen.abdallah@`, `adham.sameh@`, `youssef.tarek@`
+Other team accounts seeded for the attendance list: `mazen.abdallah@` and `adham.sameh@`
 (same `student2026` password, `@student.ecu.edu.eg`).
 
 ### Browsers and location

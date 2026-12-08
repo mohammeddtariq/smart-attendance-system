@@ -64,7 +64,7 @@ Sessions owned by the calling lecturer, newest first.
   {
     "id": "ses_cloud_07",
     "lecturerId": "usr_lec_1",
-    "lecturerName": "Dr. Amira Soliman",
+    "lecturerName": "Demo Lecturer",
     "courseCode": "SET 472",
     "courseTitle": "Cloud Computing",
     "room": "C Building · Room 204",

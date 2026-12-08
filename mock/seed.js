@@ -17,8 +17,8 @@ export function createSeed() {
   const users = [
     {
       id: 'usr_lec_1',
-      name: 'Dr. Amira Soliman',
-      email: 'amira.soliman@ecu.edu.eg',
+      name: 'Demo Lecturer',
+      email: 'lecturer@ecu.edu.eg',
       password: 'lecturer2026',
       role: 'lecturer',
       department: 'Computer Science',
@@ -47,14 +47,6 @@ export function createSeed() {
       role: 'student',
       universityId: '192200161',
     },
-    {
-      id: 'usr_std_4',
-      name: 'Youssef Tarek',
-      email: 'youssef.tarek@student.ecu.edu.eg',
-      password: 'student2026',
-      role: 'student',
-      universityId: '20210077',
-    },
   ]
 
   const startedAt = now - 2 * 24 * HOUR - 3 * HOUR
@@ -63,7 +55,7 @@ export function createSeed() {
     {
       id: 'ses_cloud_07',
       lecturerId: 'usr_lec_1',
-      lecturerName: 'Dr. Amira Soliman',
+      lecturerName: 'Demo Lecturer',
       courseCode: 'SET 472',
       courseTitle: 'Cloud Computing',
       room: 'C Building · Room 204',
