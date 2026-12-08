@@ -17,7 +17,7 @@ export function createSeed() {
   const users = [
     {
       id: 'usr_lec_1',
-      name: 'Demo Lecturer',
+      name: 'Dr. Nadine Kamel',
       email: 'lecturer@ecu.edu.eg',
       password: 'lecturer2026',
       role: 'lecturer',
@@ -103,7 +103,7 @@ export function createSeed() {
     {
       id: 'ses_cloud_07',
       lecturerId: 'usr_lec_1',
-      lecturerName: 'Demo Lecturer',
+      lecturerName: 'Dr. Nadine Kamel',
       courseCode: 'SET 472',
       courseTitle: 'Cloud Computing',
       room: 'C Building · Room 204',

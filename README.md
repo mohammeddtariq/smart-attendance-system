@@ -41,7 +41,7 @@ Test accounts (mock only):
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Lecturer (placeholder, not a person) | `lecturer@ecu.edu.eg` | `lecturer2026` |
+| Lecturer (demo account, not a real person) | `lecturer@ecu.edu.eg` | `lecturer2026` |
 | Student | `mohammed.tariq@student.ecu.edu.eg` | `student2026` |
 
 The mock keeps data in memory: restarting the dev server resets it to the seeded lecture.
